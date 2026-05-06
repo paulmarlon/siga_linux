@@ -13,7 +13,8 @@ use App\Http\Controllers\{
     MateriaController,
     ParaleloController,
     PensumController,
-    PeriodoController
+    PeriodoController,
+    EstudianteController
 };
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -140,5 +141,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(
         Route::get('periodos/{periodo}/edit', [PeriodoController::class, 'edit'])->name('periodos.edit');
         Route::put('periodos/{periodo}', [PeriodoController::class, 'update'])->name('periodos.update');
         Route::delete('periodos/{periodo}', [PeriodoController::class, 'destroy'])->name('periodos.destroy');
+
+        //rutas para los estudiantes
+        Route::get('estudiantes/', [EstudianteController::class, 'index'])->name('estudiantes.index');
     }
 );

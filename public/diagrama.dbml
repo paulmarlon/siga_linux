@@ -7,6 +7,18 @@
 // NIVEL 1: CATÁLOGOS BASE E INFRAESTRUCTURA INDEPENDIENTE
 // -----------------------------------------------------------------------------
 //REALIZADO
+Table user {
+  id int [pk, increment]
+  persona_id int [ref: > persona.id, unique]
+  estado_id int [ref: > estado.id]
+  email varchar [unique]
+  password varchar
+  remember_token varchar
+  created_at timestamp
+  Note: 'VISTA: admin.users.index'
+}
+
+//REALIZADO
 Table direccion {
   id int [pk, increment]
   pais varchar [default: 'Bolivia']
@@ -26,18 +38,6 @@ Table estado {
   color_hex varchar
   Note: 'VISTA: admin.estados.index | ESTRATEGIA: DataTable con Badges.'
 }
-
-Table user {
-  id int [pk, increment]
-  persona_id int [ref: > persona.id, unique]
-  estado_id int [ref: > estado.id]
-  email varchar [unique]
-  password varchar
-  remember_token varchar
-  created_at timestamp
-  Note: 'VISTA: admin.users.index'
-}
-
 
 //REALIZADO
 Table nivel {
@@ -208,7 +208,7 @@ Table estudiante {
   id int [pk, increment]
   persona_id int [ref: > persona.id, unique]
   ppff_id int [ref: > ppff.id, null, note: 'Opcional para mayores de edad']
-  registro_historico varchar [unique]
+  registro_universitario varchar [unique]
   estado_id int [ref: > estado.id]
 
   Note: 'VISTA: admin.estudiantes.show | El ppff_id se genera antes que el estudiante si el tutor es nuevo.'

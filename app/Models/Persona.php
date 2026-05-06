@@ -106,4 +106,14 @@ class Persona extends Model
     {
         $this->attributes['ap_materno'] = mb_strtoupper(trim($value));
     }
+
+    public function estudiante()
+    {
+        return $this->hasOne(Estudiante::class);
+    }
+
+    public function ppff()
+    {
+        return $this->hasOne(Ppff::class);
+    }
 }

@@ -384,12 +384,33 @@ return [
         ['header' => 'ACTORES ACADÉMICOS'],
         ['text' => 'Maestro de Personas', 'route' => 'admin.personas.index', 'icon' => 'fas fa-fw fa-users',],
         [
-            'text' => 'Estudiantes',
-            'icon' => 'fas fa-fw fa-user-graduate',
+            'text'    => 'Estudiantes',
+            'icon'    => 'fas fa-fw fa-user-graduate',
             'submenu' => [
-                //['text' => 'Inscripciones', 'url' => '#', 'icon' => 'fas fa-fw fa-user-plus'],
-                //['text' => 'Historial Académico', 'url' => '#', 'icon' => 'fas fa-fw fa-history'],
-                //['text' => 'Matriculación Materias', 'url' => '#', 'icon' => 'fas fa-fw fa-edit'],
+                [
+                    'text' => 'Lista de Estudiantes',
+                    'route'  => 'admin.estudiantes.index',
+                    'icon' => 'fas fa-fw fa-list-ul',
+                ],
+                [
+                    'text' => 'Inscripciones',
+                    'url'  => '#',
+                    'icon' => 'fas fa-fw fa-user-plus',
+                    'active' => ['admin/inscripciones*'], // Preparado para Nivel 4
+                ],
+                /* 
+            // Consecuentes para futuras etapas:
+            [
+                'text' => 'Historial Académico', 
+                'url'  => '#', 
+                'icon' => 'fas fa-fw fa-history'
+            ],
+            [
+                'text' => 'Matriculación Materias', 
+                'url'  => '#', 
+                'icon' => 'fas fa-fw fa-edit'
+            ],
+            */
             ],
         ],
         [

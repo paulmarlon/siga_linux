@@ -12,7 +12,13 @@ class EstudianteController extends Controller
      */
     public function index()
     {
-        //
+        // Solo cargamos lo que el DBML de 'estudiante' indica:
+        // persona (1:1), ppff (Opcional) y estado.
+        $estudiantes = Estudiante::with(['persona', 'ppff.persona', 'estado'])
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admin.estudiantes.index', compact('estudiantes'));
     }
 
     /**
